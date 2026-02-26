@@ -1,0 +1,335 @@
+.weather-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  position: relative;
+  z-index: 10;
+  transition: all 0.3s ease;
+  
+  &:hover {
+      transform: translateY(-3px);
+  }
+}
+
+.weather-box {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  color: white;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 10px 20px;
+  border-radius: 30px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+  
+  /* Add subtle animated border */
+  &::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: linear-gradient(45deg, 
+          rgba(163, 255, 182, 0.3), 
+          rgba(255, 255, 255, 0.3), 
+          rgba(163, 255, 182, 0.3), 
+          rgba(255, 255, 255, 0.3));
+      border-radius: 32px;
+      z-index: -1;
+      animation: borderRotate 8s linear infinite;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+  }
+  
+  &:hover {
+      background: rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3), 0 0 15px rgba(163, 255, 182, 0.3);
+      
+      &::before {
+          opacity: 1;
+      }
+      
+      .weather-icon {
+          transform: translateY(-8px) scale(1.1);
+          filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.7));
+      }
+      
+      .temperature {
+          text-shadow: 0 0 15px rgba(163, 255, 182, 0.7);
+      }
+  }
+  
+  @keyframes borderRotate {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 300% 0%; }
+  }
+
+  .weather-icon {
+      width: 50px;
+      height: 50px;
+      margin-right: 15px;
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.5));
+      animation: weatherFloat 3s ease-in-out infinite;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      
+      @keyframes weatherFloat {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-5px) scale(1.05); }
+      }
+  }
+
+  .temperature {
+      margin-right: 15px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #a3ffb6;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      position: relative;
+      transition: all 0.3s ease;
+      
+      &:after {
+          content: '°C';
+          font-size: 1rem;
+          position: absolute;
+          top: 0;
+          right: -15px;
+          opacity: 0.8;
+      }
+      
+      /* Add temperature pulse animation */
+      animation: tempPulse 3s ease-in-out infinite;
+      
+      @keyframes tempPulse {
+          0%, 100% { text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); }
+          50% { text-shadow: 0 0 15px rgba(163, 255, 182, 0.7); }
+      }
+  }
+  
+  .weather-description {
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      position: relative;
+      padding-left: 15px;
+      transition: all 0.3s ease;
+      
+      &:before {
+          content: '';
+          position: absolute;
+          left: 0;
+          top: 50%;
+          transform: translateY(-50%);
+          height: 70%;
+          width: 1px;
+          background: rgba(255, 255, 255, 0.3);
+          transition: all 0.3s ease;
+      }
+      
+      &:hover:before {
+          height: 90%;
+          background: rgba(163, 255, 182, 0.5);
+      }
+  }
+  
+  .location {
+      margin-left: 15px;
+      font-size: 0.9rem;
+      opacity: 0.9;
+      display: flex;
+      align-items: center;
+      transition: all 0.3s ease;
+      
+      svg {
+          width: 16px;
+          height: 16px;
+          margin-right: 5px;
+          transition: all 0.3s ease;
+      }
+      
+      &:hover {
+          opacity: 1;
+          
+          svg {
+              transform: scale(1.2);
+              color: #a3ffb6;
+          }
+      }
+  }
+  
+  /* Add subtle animated background */
+  &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, 
+          rgba(255, 255, 255, 0) 0%, 
+          rgba(255, 255, 255, 0.1) 10%, 
+          rgba(255, 255, 255, 0) 20%);
+      transform: translateX(-100%);
+      transition: transform 0s;
+      z-index: 0;
+      pointer-events: none;
+  }
+  
+  &:hover::after {
+      transform: translateX(100%);
+      transition: transform 1s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+}
+
+/* Weather animations for different conditions */
+.weather-sunny {
+  animation: sunnyGlow 4s ease-in-out infinite;
+  
+  @keyframes sunnyGlow {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(255, 196, 0, 0.5)); }
+      50% { filter: drop-shadow(0 0 15px rgba(255, 196, 0, 0.8)); }
+  }
+  
+  /* Add sun rays animation */
+  &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50px;
+      width: 40px;
+      height: 40px;
+      background: radial-gradient(circle, rgba(255, 196, 0, 0.2) 0%, transparent 70%);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      z-index: -1;
+      animation: sunRays 4s ease-in-out infinite;
+  }
+  
+  @keyframes sunRays {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+      50% { transform: translate(-50%, -50%) scale(1.5); opacity: 0.8; }
+  }
+}
+
+.weather-rainy {
+  animation: rainyDrip 3s ease-in-out infinite;
+  
+  @keyframes rainyDrip {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(0, 191, 255, 0.5)); }
+      50% { filter: drop-shadow(0 0 15px rgba(0, 191, 255, 0.8)); }
+  }
+  
+  /* Add rain drops animation */
+  &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom,
+          rgba(0, 191, 255, 0) 0%,
+          rgba(0, 191, 255, 0) 40%,
+          rgba(0, 191, 255, 0.1) 50%,
+          rgba(0, 191, 255, 0) 60%,
+          rgba(0, 191, 255, 0) 100%);
+      opacity: 0;
+      animation: rainFall 2s linear infinite;
+  }
+  
+  @keyframes rainFall {
+      0% { opacity: 0; transform: translateY(-100%); }
+      50% { opacity: 0.5; }
+      100% { opacity: 0; transform: translateY(100%); }
+  }
+}
+
+.weather-cloudy {
+  animation: cloudyFloat 5s ease-in-out infinite;
+  
+  @keyframes cloudyFloat {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(200, 200, 200, 0.5)); }
+      50% { filter: drop-shadow(0 0 15px rgba(200, 200, 200, 0.8)); }
+  }
+  
+  /* Add cloud movement animation */
+  &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to right,
+          rgba(200, 200, 200, 0) 0%,
+          rgba(200, 200, 200, 0.1) 50%,
+          rgba(200, 200, 200, 0) 100%);
+      opacity: 0.3;
+      animation: cloudDrift 8s linear infinite;
+  }
+  
+  @keyframes cloudDrift {
+      0% { background-position: -100% 0; }
+      100% { background-position: 200% 0; }
+  }
+}
+
+/* Add snow animation */
+.weather-snowy {
+  animation: snowyGlow 4s ease-in-out infinite;
+  
+  @keyframes snowyGlow {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.5)); }
+      50% { filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.8)); }
+  }
+  
+  /* Add snowflake animation */
+  &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+          radial-gradient(circle, rgba(255, 255, 255, 0.3) 1px, transparent 1px),
+          radial-gradient(circle, rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+      background-size: 10px 10px, 15px 15px;
+      opacity: 0;
+      animation: snowFall 5s linear infinite;
+  }
+  
+  @keyframes snowFall {
+      0% { opacity: 0; transform: translateY(-100%); }
+      10% { opacity: 0.5; }
+      90% { opacity: 0.5; }
+      100% { opacity: 0; transform: translateY(100%); }
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .weather-box {
+      padding: 8px 15px;
+      
+      .weather-icon {
+          width: 40px;
+          height: 40px;
+          margin-right: 10px;
+      }
+      
+      .temperature {
+          font-size: 1.3rem;
+      }
+      
+      .weather-description {
+          font-size: 0.9rem;
+      }
+  }
+}
+

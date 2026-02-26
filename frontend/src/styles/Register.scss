@@ -1,0 +1,412 @@
+.register-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #044d30, #0a6b48, #044d30);
+    background-size: 400% 400%;
+    animation: gradient-animation 15s ease infinite;
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+    overflow: hidden;
+    
+    /* Add animated background pattern */
+    &::before {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        opacity: 0.5;
+        z-index: 0;
+        animation: patternFloat 40s linear infinite;
+    }
+    
+    @keyframes patternFloat {
+        0% { background-position: 0 0; }
+        100% { background-position: 100px 100px; }
+    }
+    
+    /* Add floating particles with multiple layers */
+    &::after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        background-image: 
+            radial-gradient(circle, rgba(255, 255, 255, 0.1) 2px, transparent 2px),
+            radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+            radial-gradient(circle, rgba(255, 255, 255, 0.05) 3px, transparent 3px);
+        background-size: 50px 50px, 30px 30px, 70px 70px;
+        background-position: 0 0, 25px 25px, 35px 35px;
+        animation: particleFloat 20s linear infinite;
+        z-index: 0;
+        pointer-events: none;
+    }
+    
+    @keyframes particleFloat {
+        0% { background-position: 0 0, 25px 25px, 35px 35px; }
+        100% { background-position: 50px 50px, 75px 75px, 105px 105px; }
+    }
+    
+    @keyframes gradient-animation {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .register-box {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 2.5rem;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3), 0 0 30px rgba(4, 77, 48, 0.2);
+        text-align: center;
+        max-width: 500px;
+        width: 90%;
+        position: relative;
+        z-index: 1;
+        backdrop-filter: blur(10px);
+        transform: translateY(0);
+        transition: transform 0.5s ease, box-shadow 0.5s ease;
+        
+        /* Add subtle animated border */
+        &::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, 
+                rgba(163, 255, 182, 0.3), 
+                rgba(4, 77, 48, 0.3), 
+                rgba(163, 255, 182, 0.3), 
+                rgba(4, 77, 48, 0.3));
+            border-radius: 22px;
+            z-index: -1;
+            animation: borderRotate 8s linear infinite;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        &:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4), 0 0 40px rgba(4, 77, 48, 0.3);
+            
+            &::before {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes borderRotate {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 300% 0%; }
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: #044d30;
+            font-weight: 700;
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+            
+            /* Add clip-path animation */
+            &::before {
+                content: attr(data-text);
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                color: #a3ffb6;
+                clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+                animation: titleReveal 8s cubic-bezier(0.19, 1, 0.22, 1) infinite;
+                background: linear-gradient(90deg, #044d30, #0a6b48);
+                -webkit-background-clip: text;
+                background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+            
+            @keyframes titleReveal {
+                0%, 85%, 100% { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
+                15%, 70% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+            }
+            
+            &:after {
+                content: '';
+                position: absolute;
+                width: 50%;
+                height: 3px;
+                background: linear-gradient(90deg, transparent, #044d30, transparent);
+                bottom: -8px;
+                left: 25%;
+                animation: underlineGlow 3s ease-in-out infinite;
+            }
+            
+            @keyframes underlineGlow {
+                0%, 100% { box-shadow: 0 0 10px rgba(4, 77, 48, 0.3); width: 50%; }
+                50% { box-shadow: 0 0 15px rgba(4, 77, 48, 0.5); width: 60%; }
+            }
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            padding: 8px;
+            background-color: rgba(231, 76, 60, 0.1);
+            border-radius: 5px;
+            border-left: 3px solid #e74c3c;
+            animation: fadeIn 0.3s ease;
+            position: relative;
+            
+            /* Add shake animation for errors */
+            &.shake {
+                animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+            }
+            
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                20%, 40%, 60%, 80% { transform: translateX(5px); }
+            }
+            
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(-10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        }
+
+        .success-message {
+            color: #27ae60;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: rgba(39, 174, 96, 0.1);
+            border-radius: 5px;
+            border-left: 3px solid #27ae60;
+            animation: fadeIn 0.3s ease, successPulse 2s infinite;
+            
+            @keyframes successPulse {
+                0%, 100% { box-shadow: 0 0 0 rgba(39, 174, 96, 0.4); }
+                50% { box-shadow: 0 0 10px rgba(39, 174, 96, 0.4); }
+            }
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            margin-bottom: 1.5rem;
+            position: relative;
+
+            label {
+                font-weight: 600;
+                margin-bottom: 8px;
+                color: #333;
+                font-size: 0.95rem;
+                transition: color 0.3s, transform 0.3s;
+            }
+
+            input, select {
+                padding: 12px 15px;
+                border: 2px solid #e0e0e0;
+                border-radius: 10px;
+                font-size: 1rem;
+                transition: all 0.3s ease;
+                background: rgba(255, 255, 255, 0.9);
+                
+                /* Add subtle shine effect on focus */
+                &:focus {
+                    border-color: #044d30;
+                    box-shadow: 0 0 0 3px rgba(4, 77, 48, 0.2);
+                    outline: none;
+                    background: white;
+                    
+                    & + .input-highlight {
+                        opacity: 1;
+                        transform: translateX(0);
+                    }
+                }
+                
+                &:hover {
+                    border-color: #0f6b48;
+                }
+                
+                /* Add validation styling */
+                &:valid:not(:placeholder-shown) {
+                    border-color: #27ae60;
+                }
+                
+                &:invalid:not(:placeholder-shown):not(:focus) {
+                    border-color: #e74c3c;
+                }
+            }
+            
+            /* Add floating highlight effect */
+            .input-highlight {
+                position: absolute;
+                height: 60%;
+                width: 100px;
+                top: 25%;
+                left: 0;
+                pointer-events: none;
+                background: linear-gradient(90deg, 
+                    rgba(163, 255, 182, 0) 0%, 
+                    rgba(163, 255, 182, 0.1) 50%, 
+                    rgba(163, 255, 182, 0) 100%);
+                transform: translateX(-100%);
+                opacity: 0;
+                transition: opacity 0.3s, transform 0.5s;
+            }
+            
+            &:focus-within label {
+                color: #044d30;
+                transform: translateY(-2px);
+            }
+        }
+
+        button {
+            background: linear-gradient(135deg, #044d30, #0f6b48);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            
+            /* Add ripple effect */
+            &::after {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 5px;
+                height: 5px;
+                background: rgba(255, 255, 255, 0.5);
+                opacity: 0;
+                border-radius: 100%;
+                transform: scale(1, 1) translate(-50%, -50%);
+                transform-origin: 50% 50%;
+            }
+            
+            &:focus:not(:active)::after {
+                animation: ripple 1s ease-out;
+            }
+            
+            @keyframes ripple {
+                0% {
+                    transform: scale(0, 0);
+                    opacity: 0.5;
+                }
+                20% {
+                    transform: scale(25, 25);
+                    opacity: 0.3;
+                }
+                100% {
+                    opacity: 0;
+                    transform: scale(40, 40);
+                }
+            }
+            
+            &:before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+                transition: left 0.7s ease;
+            }
+            
+            &:hover {
+                background: linear-gradient(135deg, #056940, #0a8056);
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(4, 77, 48, 0.4);
+                
+                &:before {
+                    left: 100%;
+                }
+            }
+            
+            &:active {
+                transform: translateY(1px);
+                box-shadow: 0 2px 5px rgba(4, 77, 48, 0.4);
+            }
+        }
+
+        .login-link {
+            margin-top: 20px;
+            font-size: 1rem;
+            color: #555;
+            position: relative;
+            
+            /* Add subtle animated underline */
+            &::before {
+                content: '';
+                position: absolute;
+                bottom: -5px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 0;
+                height: 1px;
+                background: rgba(4, 77, 48, 0.3);
+                transition: width 0.3s ease;
+            }
+            
+            &:hover::before {
+                width: 50%;
+            }
+
+            span {
+                color: #044d30;
+                cursor: pointer;
+                font-weight: 600;
+                transition: all 0.3s ease;
+                position: relative;
+                
+                &:after {
+                    content: '';
+                    position: absolute;
+                    width: 0;
+                    height: 2px;
+                    bottom: -2px;
+                    left: 0;
+                    background-color: #044d30;
+                    transition: width 0.3s ease;
+                }
+
+                &:hover {
+                    color: #056940;
+                    
+                    &:after {
+                        width: 100%;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .register-container .register-box {
+        padding: 1.5rem;
+        width: 95%;
+        
+        h2 {
+            font-size: 1.8rem;
+        }
+    }
+}
+

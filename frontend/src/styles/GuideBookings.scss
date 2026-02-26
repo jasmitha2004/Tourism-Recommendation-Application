@@ -1,0 +1,420 @@
+.guide-bookings {
+    font-family: 'Poppins', sans-serif;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    
+    /* Enhanced background effect */
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #044d30, #0a6b48, #044d30);
+        background-size: 400% 400%;
+        animation: gradient-animation 15s ease infinite;
+        opacity: 0.05;
+        z-index: -1;
+    }
+    
+    /* Add subtle animated border */
+    &::after {
+        content: '';
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        background: linear-gradient(45deg, 
+            rgba(163, 255, 182, 0.3), 
+            rgba(4, 77, 48, 0.3), 
+            rgba(163, 255, 182, 0.3), 
+            rgba(4, 77, 48, 0.3));
+        border-radius: 22px;
+        z-index: -1;
+        animation: borderRotate 8s linear infinite;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+    }
+    
+    &:hover::after {
+        opacity: 1;
+    }
+    
+    @keyframes borderRotate {
+        0% { background-position: 0% 0%; }
+        100% { background-position: 300% 0%; }
+    }
+    
+    @keyframes gradient-animation {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    h2 {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 30px;
+        color: #044d30;
+        font-weight: 800;
+        position: relative;
+        display: inline-block;
+        left: 50%;
+        transform: translateX(-50%);
+        
+        /* Add clip-path animation */
+        &::before {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            color: #a3ffb6;
+            clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+            animation: titleReveal 8s cubic-bezier(0.19, 1, 0.22, 1) infinite;
+            background: linear-gradient(90deg, #044d30, #0a6b48);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        @keyframes titleReveal {
+            0%, 85%, 100% { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
+            15%, 70% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+        }
+        
+        &:after {
+            content: '';
+            position: absolute;
+            width: 70%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #044d30, transparent);
+            bottom: -10px;
+            left: 15%;
+            animation: underlineGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes underlineGlow {
+            0%, 100% { box-shadow: 0 0 10px rgba(4, 77, 48, 0.3); width: 70%; }
+            50% { box-shadow: 0 0 15px rgba(4, 77, 48, 0.5); width: 80%; }
+        }
+    }
+
+    table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        background: white;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border-radius: 15px;
+        overflow: hidden;
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+        
+        /* Add subtle shine effect */
+        &::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0) 40%,
+                rgba(255, 255, 255, 0.4) 50%,
+                rgba(255, 255, 255, 0) 60%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(30deg);
+            transition: all 0.8s;
+            z-index: 1;
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        &:hover {
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15), 0 0 20px rgba(4, 77, 48, 0.1);
+            transform: translateY(-8px) scale(1.01);
+            
+            &::after {
+                opacity: 1;
+                transform: translateX(100%) translateY(100%) rotate(30deg);
+                transition: all 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+            }
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            z-index: 2;
+        }
+
+        th {
+            background: linear-gradient(135deg, #044d30, #0a6b48);
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+            position: relative;
+            
+            /* Add subtle animated highlight */
+            &::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(120deg, 
+                    rgba(255, 255, 255, 0) 0%, 
+                    rgba(255, 255, 255, 0.2) 10%, 
+                    rgba(255, 255, 255, 0) 20%);
+                transform: translateX(-100%);
+                transition: transform 0s;
+                z-index: 0;
+            }
+            
+            &:hover::before {
+                transform: translateX(100%);
+                transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+            }
+            
+            &:first-child {
+                border-top-left-radius: 15px;
+            }
+            
+            &:last-child {
+                border-top-right-radius: 15px;
+            }
+            
+            &:after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                height: 1px;
+                background: rgba(255, 255, 255, 0.2);
+            }
+        }
+
+        tr {
+            transition: all 0.3s ease;
+            
+            &:last-child td {
+                border-bottom: none;
+            }
+            
+            &:nth-child(even) {
+                background: rgba(4, 77, 48, 0.03);
+            }
+            
+            &:hover {
+                background: rgba(4, 77, 48, 0.07);
+                
+                td {
+                    color: #044d30;
+                    transform: translateX(5px);
+                }
+            }
+        }
+
+        td {
+            font-size: 1rem;
+            color: #555;
+            transition: all 0.3s ease;
+            
+            &.confirmed {
+                color: #27ae60;
+                font-weight: 600;
+                position: relative;
+                
+                &:before {
+                    content: '';
+                    display: inline-block;
+                    width: 10px;
+                    height: 10px;
+                    background: #27ae60;
+                    border-radius: 50%;
+                    margin-right: 8px;
+                    box-shadow: 0 0 0 rgba(39, 174, 96, 0.4);
+                    animation: pulse 2s infinite;
+                }
+                
+                @keyframes pulse {
+                    0% { box-shadow: 0 0 0 0 rgba(39, 174, 96, 0.4); }
+                    70% { box-shadow: 0 0 0 10px rgba(39, 174, 96, 0); }
+                    100% { box-shadow: 0 0 0 0 rgba(39, 174, 96, 0); }
+                }
+            }
+
+            &.pending {
+                color: #f39c12;
+                font-weight: 600;
+                position: relative;
+                
+                &:before {
+                    content: '';
+                    display: inline-block;
+                    width: 10px;
+                    height: 10px;
+                    background: #f39c12;
+                    border-radius: 50%;
+                    margin-right: 8px;
+                    animation: pendingPulse 1.5s infinite;
+                }
+                
+                @keyframes pendingPulse {
+                    0%, 100% { opacity: 1; }
+                    50% { opacity: 0.5; }
+                }
+            }
+
+            &.cancelled {
+                color: #e74c3c;
+                font-weight: 600;
+                position: relative;
+                
+                &:before {
+                    content: '';
+                    display: inline-block;
+                    width: 10px;
+                    height: 10px;
+                    background: #e74c3c;
+                    border-radius: 50%;
+                    margin-right: 8px;
+                    transform: scale(1);
+                    animation: cancelledPulse 2s infinite;
+                }
+                
+                @keyframes cancelledPulse {
+                    0%, 100% { transform: scale(1); }
+                    50% { transform: scale(1.3); }
+                }
+            }
+        }
+    }
+    
+    .empty-message {
+        text-align: center;
+        padding: 40px;
+        font-size: 1.2rem;
+        color: #777;
+        background: rgba(255, 255, 255, 0.7);
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        margin: 20px 0;
+        position: relative;
+        overflow: hidden;
+        
+        /* Add subtle animated background */
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, 
+                rgba(4, 77, 48, 0) 0%, 
+                rgba(4, 77, 48, 0.03) 10%, 
+                rgba(4, 77, 48, 0) 20%);
+            transform: translateX(-100%);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+    }
+    
+    .loading {
+        text-align: center;
+        padding: 40px;
+        font-size: 1.2rem;
+        color: #044d30;
+        position: relative;
+        
+        /* Add animated loading dots */
+        &:after {
+            content: '';
+            animation: loadingDots 1.5s infinite;
+        }
+        
+        /* Add animated loading spinner */
+        &:before {
+            content: '';
+            display: block;
+            width: 30px;
+            height: 30px;
+            border: 3px solid rgba(4, 77, 48, 0.3);
+            border-radius: 50%;
+            border-top-color: #044d30;
+            animation: spinner 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spinner {
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes loadingDots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .guide-bookings {
+        padding: 20px;
+        margin: 20px;
+        
+        table {
+            display: block;
+            overflow-x: auto;
+            
+            th, td {
+                min-width: 120px;
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .guide-bookings {
+        h2 {
+            font-size: 2rem;
+        }
+        
+        table th {
+            font-size: 0.9rem;
+            padding: 12px 10px;
+        }
+        
+        table td {
+            font-size: 0.9rem;
+            padding: 12px 10px;
+        }
+    }
+}
+

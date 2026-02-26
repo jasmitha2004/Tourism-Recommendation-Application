@@ -1,0 +1,545 @@
+.destinations-container {
+    font-family: 'Poppins', sans-serif;
+    padding: 30px;
+    background: linear-gradient(135deg, #044d30, #0a6b48, #044d30);
+    background-size: 400% 400%;
+    animation: gradient-animation 15s ease infinite;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    
+    /* Add animated background pattern */
+    &::before {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        opacity: 0.5;
+        z-index: 0;
+        top: 0;
+        left: 0;
+        animation: patternFloat 40s linear infinite;
+    }
+    
+    @keyframes patternFloat {
+        0% { background-position: 0 0; }
+        100% { background-position: 100px 100px; }
+    }
+    
+    /* Add floating particles */
+    &::after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        background-image: 
+            radial-gradient(circle, rgba(255, 255, 255, 0.1) 2px, transparent 2px),
+            radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+            radial-gradient(circle, rgba(255, 255, 255, 0.05) 3px, transparent 3px);
+        background-size: 50px 50px, 30px 30px, 70px 70px;
+        background-position: 0 0, 25px 25px, 35px 35px;
+        animation: particleFloat 20s linear infinite;
+        z-index: 0;
+        pointer-events: none;
+    }
+    
+    @keyframes particleFloat {
+        0% { background-position: 0 0, 25px 25px; }
+        100% { background-position: 50px 50px, 75px 75px; }
+    }
+    
+    @keyframes gradient-animation {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    h2 {
+        text-align: center;
+        font-size: 3rem;
+        margin-bottom: 40px;
+        color: white;
+        font-weight: 800;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3), 0 0 40px rgba(163, 255, 182, 0.3);
+        position: relative;
+        z-index: 1;
+        letter-spacing: 1px;
+        animation: titleGlow 3s ease-in-out infinite;
+        
+        /* Add clip-path animation */
+        &::before {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            color: #a3ffb6;
+            clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+            animation: titleReveal 8s cubic-bezier(0.19, 1, 0.22, 1) infinite;
+            background: linear-gradient(90deg, #a3ffb6, #ffffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        @keyframes titleReveal {
+            0%, 85%, 100% { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
+            15%, 70% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+        }
+        
+        /* Enhanced underline effect */
+        &:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #a3ffb6, transparent);
+            border-radius: 3px;
+            box-shadow: 0 0 15px rgba(163, 255, 182, 0.5);
+            animation: underlineGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes underlineGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(163, 255, 182, 0.5); width: 150px; }
+            50% { box-shadow: 0 0 25px rgba(163, 255, 182, 0.8); width: 200px; }
+        }
+        
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3), 0 0 40px rgba(163, 255, 182, 0.3); }
+            50% { text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3), 0 0 60px rgba(163, 255, 182, 0.6); }
+        }
+        
+    }
+
+    .destination-container {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        gap: 30px;
+        flex-wrap: wrap;
+        justify-content: center;
+        max-width: 1400px;
+        margin: 0 auto;
+        perspective: 1000px;
+    }
+
+    .destination-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 25px;
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        width: 100%;
+        transform-style: preserve-3d;
+        
+        &.compact {
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        }
+    }
+
+    .destination-card {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3), 0 0 20px rgba(163, 255, 182, 0.2);
+        cursor: pointer;
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        height: 250px;
+        transform-style: preserve-3d;
+        transform: translateZ(0) rotateX(0) rotateY(0);
+        
+        /* Add subtle shine effect */
+        &::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0) 40%,
+                rgba(255, 255, 255, 0.4) 50%,
+                rgba(255, 255, 255, 0) 60%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(30deg);
+            transition: all 0.8s;
+            z-index: 3;
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        &:hover {
+            transform: translateY(-15px) scale(1.05) rotateX(5deg) rotateY(-2deg);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 40px rgba(163, 255, 182, 0.4);
+            
+            &::after {
+                opacity: 1;
+                transform: translateX(100%) translateY(100%) rotate(30deg);
+                transition: all 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+            }
+            
+            h3 {
+                transform: translateY(-10px) translateZ(20px);
+                color: #a3ffb6;
+                text-shadow: 0 0 15px rgba(163, 255, 182, 0.7), 0 0 30px rgba(163, 255, 182, 0.4);
+                letter-spacing: 1px;
+            }
+        }
+        
+        /* Add pulsing highlight effect */
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(163, 255, 182, 0.3) 0%, transparent 70%);
+            opacity: 0;
+            z-index: 2;
+            animation: pulseHighlight 3s ease-in-out infinite;
+            animation-play-state: paused;
+        }
+        
+        &:hover::before {
+            animation-play-state: running;
+        }
+        
+        @keyframes pulseHighlight {
+            0%, 100% { opacity: 0; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+        
+        &:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.2) 60%, rgba(0, 0, 0, 0) 100%);
+            z-index: 1;
+            transition: all 0.5s ease;
+        }
+        
+        /* Remove the original after pseudo-element and its styles */
+        
+        &:hover {
+            
+            &:before {
+                background: linear-gradient(to top, rgba(4, 77, 48, 0.8) 0%, rgba(4, 77, 48, 0.2) 60%, rgba(0, 0, 0, 0) 100%);
+            }
+            
+            /* Remove the original after pseudo-element hover styles */
+            
+            h3 {
+                transform: translateY(-10px) translateZ(20px);
+                color: #a3ffb6;
+                text-shadow: 0 0 15px rgba(163, 255, 182, 0.7), 0 0 30px rgba(163, 255, 182, 0.4);
+                letter-spacing: 1px;
+            }
+        }
+        
+        h3 {
+            position: absolute;
+            bottom: 25px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            z-index: 3;
+            transition: all 0.4s ease;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+            padding: 0 15px;
+        }
+    }
+
+    .places-dialog {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 30px rgba(163, 255, 182, 0.3);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        flex: 1;
+        min-width: 300px;
+        max-width: 800px;
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        animation: fadeInUp 0.7s ease;
+        transform-style: preserve-3d;
+        transform: translateZ(0);
+        
+        /* Add subtle animated border */
+        &::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, 
+                rgba(163, 255, 182, 0.3), 
+                rgba(4, 77, 48, 0.3), 
+                rgba(163, 255, 182, 0.3), 
+                rgba(4, 77, 48, 0.3));
+            border-radius: 22px;
+            z-index: -1;
+            animation: borderRotate 8s linear infinite;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        &:hover::before {
+            opacity: 1;
+        }
+        
+        @keyframes borderRotate {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 300% 0%; }
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        &:hover {
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(163, 255, 182, 0.4);
+            transform: translateY(-5px);
+        }
+        
+        h3 {
+            color: #044d30;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+            
+            &:after {
+                content: '';
+                position: absolute;
+                width: 80%;
+                height: 3px;
+                background: linear-gradient(90deg, #044d30, transparent);
+                bottom: -10px;
+                left: 0;
+                border-radius: 3px;
+            }
+        }
+        
+        p {
+            color: #333;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+        
+        input {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23044d30' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'%3E%3C/circle%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'%3E%3C/line%3E%3C/svg%3E") no-repeat 15px center;
+            background-size: 20px;
+            
+            &:focus {
+                border-color: #044d30;
+                box-shadow: 0 0 0 4px rgba(4, 77, 48, 0.2), 0 0 20px rgba(4, 77, 48, 0.1);
+                outline: none;
+                background-color: white;
+                padding-left: 55px;
+                background-position: 20px center;
+            }
+            
+            &::placeholder {
+                color: #999;
+                opacity: 0.8;
+                transition: all 0.3s ease;
+            }
+            
+            &:focus::placeholder {
+                opacity: 0.5;
+                transform: translateX(10px);
+            }
+        }
+        
+        /* Enhance place cards with more interactive elements */
+        .place-card {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            position: relative;
+            
+            /* Add subtle animated background */
+            &::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(120deg, 
+                    rgba(255, 255, 255, 0) 0%, 
+                    rgba(255, 255, 255, 0.2) 10%, 
+                    rgba(255, 255, 255, 0) 20%);
+                transform: translateX(-100%);
+                transition: transform 0s;
+            }
+            
+            &:hover {
+                transform: translateY(-10px) scale(1.02);
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15), 0 0 15px rgba(4, 77, 48, 0.1);
+                border-color: rgba(4, 77, 48, 0.1);
+                
+                &::before {
+                    transform: translateX(100%);
+                    transition: transform 1s cubic-bezier(0.19, 1, 0.22, 1);
+                }
+                
+                video {
+                    transform: scale(1.05);
+                    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25), 0 0 20px rgba(4, 77, 48, 0.2);
+                    filter: brightness(1.1) contrast(1.05);
+                }
+            }
+            
+            video {
+                border-radius: 15px;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+                object-fit: cover;
+                transition: all 0.4s ease, filter 0.6s ease;
+                width: 220px;
+                height: 165px;
+                filter: brightness(1) contrast(1);
+            }
+            
+            div {
+                padding: 0 20px;
+                flex: 1;
+                
+                h4 {
+                    color: #044d30;
+                    font-size: 1.5rem;
+                    margin-bottom: 12px;
+                    font-weight: 700;
+                    position: relative;
+                    display: inline-block;
+                    
+                    &:after {
+                        content: '';
+                        position: absolute;
+                        width: 40px;
+                        height: 2px;
+                        background: #044d30;
+                        bottom: -5px;
+                        left: 0;
+                        transition: width 0.3s ease;
+                    }
+                }
+                
+                p {
+                    font-size: 1rem;
+                    margin: 0;
+                    color: #555;
+                    line-height: 1.6;
+                }
+            }
+            
+            &:nth-child(even) {
+                flex-direction: row-reverse;
+                
+                div {
+                    text-align: right;
+                    
+                    h4:after {
+                        left: auto;
+                        right: 0;
+                    }
+                }
+            }
+            
+            &:hover div h4:after {
+                width: 80px;
+                background: #a3ffb6;
+            }
+        }
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .destinations-container {
+        padding: 20px;
+        
+        h2 {
+            font-size: 2.2rem;
+        }
+        
+        .destination-container {
+            flex-direction: column;
+        }
+        
+        .destination-grid {
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            
+            &.compact {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .destination-card {
+            height: 180px;
+            
+            h3 {
+                font-size: 1.1rem;
+            }
+        }
+        
+        .places-dialog {
+            padding: 20px;
+            
+            .place-card {
+                flex-direction: column !important;
+                
+                video {
+                    width: 100% !important;
+                    margin: 0 0 15px 0 !important;
+                }
+                
+                div {
+                    width: 100%;
+                    padding: 0;
+                    text-align: left !important;
+                    
+                    h4:after {
+                        left: 0 !important;
+                        right: auto !important;
+                    }
+                }
+            }
+        }
+    }
+}
+
